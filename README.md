@@ -2,15 +2,22 @@
 
 Personal Niri dotfiles for my Linux desktop.
 
-This configuration is based on and modified from
-[SHORiN-KiWATA/Shorin-ArchLinux-Guide](https://github.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide).
+These dotfiles are customized for my own environment and may not work directly on other systems.
 
-Thanks to SHORiN-KiWATA for the original Arch Linux / Niri configuration guide.
+## Credits
 
-## Notes
+This project is based on and modified from:
 
-These dotfiles are customized for my own environment. They may not work directly on other systems without modification.
+- [SHORiN-KiWATA/Shorin-ArchLinux-Guide](https://github.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide)
+- [JaKooLit/Hyprland-Dots](https://github.com/JaKooLit/Hyprland-Dots)
+
+Thanks to the original authors for their work.
 
 ## License
 
-This project is released under the CC BY-SA 4.0 License, following the upstream project license.
+This project is released under the GPL-3.0 License.
+
+Parts of this project are derived from:
+
+- `SHORiN-KiWATA/Shorin-ArchLinux-Guide`, licensed under CC BY-SA 4.0
+- `JaKooLit/Hyprland-Dots`, licensed under GPL-3.0

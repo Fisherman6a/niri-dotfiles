@@ -1,9 +1,16 @@
-CC BY-SA 4.0
+GPL-3.0 License
 
-This project is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License.
+This project is licensed under the GNU General Public License v3.0.
 
-Original project:
-https://github.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide
+Original sources / inspirations:
 
-License text:
-https://creativecommons.org/licenses/by-sa/4.0/
+- SHORiN-KiWATA/Shorin-ArchLinux-Guide
+  https://github.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide
+  Licensed under CC BY-SA 4.0
+
+- JaKooLit/Hyprland-Dots
+  https://github.com/JaKooLit/Hyprland-Dots
+  Licensed under GPL-3.0
+
+Full GPL-3.0 license text:
+https://www.gnu.org/licenses/gpl-3.0.html
