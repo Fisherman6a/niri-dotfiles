@@ -1,0 +1,23 @@
+#include themes/matugen.conf
+
+font_family CaskaydiaCove Nerd Font Mono
+bold_font CaskaydiaCove Nerd Font Mono SemiBold
+italic_font auto
+bold_italic_font auto
+symbol_map U+0021-U+007E OCR A
+
+window_padding_width 5
+hide_window_decorations yes
+background_opacity 0.8
+font_size 12.5
+remember_window_size no
+confirm_os_window_close 0
+shell bash
+cursor_trail 1 
+cursor_shape block
+shell_integration no-cursor
+
+# BEGIN_KITTY_THEME
+# Matugen
+#include current-theme.conf
+# END_KITTY_THEME

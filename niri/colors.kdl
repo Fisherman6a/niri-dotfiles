@@ -1,0 +1,13 @@
+layout{
+    focus-ring{
+        active-gradient from="#b8c3ffcc" to="#e4bad9cc" angle=135
+        urgent-color "#ffb4ab"
+
+        }
+}
+recent-windows {    
+    highlight {
+        active-color "#38393f"
+        urgent-color "#ffb4ab"
+    }
+}
