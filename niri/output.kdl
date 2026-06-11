@@ -9,7 +9,7 @@ output "DP-3"{
 	//主要显示器DP-2
 	mode "1920x1200@144"
 	scale 1.1
-	position x=1829 y=0
+	position x=1827 y=0
     focus-at-startup
 
 }

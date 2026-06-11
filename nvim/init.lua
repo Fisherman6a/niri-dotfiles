@@ -43,14 +43,64 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
 
     -- === A. 核心高亮与外观 ===
-    { -- Treesitter: 语法高亮核心
+    { -- Treesitter: 语法高亮核心；兼容 Neovim 0.12 的新 nvim-treesitter
         "nvim-treesitter/nvim-treesitter",
+        branch = "main",
+        lazy = false, -- 新版 nvim-treesitter 不支持 lazy-loading
         build = ":TSUpdate",
         config = function()
-            require("nvim-treesitter.configs").setup({
-                ensure_installed = { "c", "cpp", "lua", "python", "rust", "bash", "vim", "markdown" },
-                auto_install = true,
-                highlight = { enable = true },
+            local ok, treesitter = pcall(require, "nvim-treesitter")
+            if not ok then
+                vim.notify("nvim-treesitter 加载失败，暂时跳过 Treesitter 高亮", vim.log.levels.WARN)
+                return
+            end
+
+            -- main 分支的新接口：setup + install + vim.treesitter.start()
+            if type(treesitter.setup) == "function" then
+                treesitter.setup({
+                    install_dir = vim.fn.stdpath("data") .. "/site",
+                })
+            end
+
+            local parsers = {
+                "c",
+                "cpp",
+                "lua",
+                "python",
+                "rust",
+                "bash",
+                "vim",
+                "markdown",
+                "markdown_inline",
+            }
+
+            -- 如果这里是 nil，说明你本机还在加载旧版/master 的 nvim-treesitter。
+            -- 不强行调用旧版 require("nvim-treesitter.configs")，避免再次触发 Neovim 0.12 的 range() 报错。
+            if type(treesitter.install) == "function" then
+                treesitter.install(parsers)
+            else
+                vim.notify(
+                    "nvim-treesitter 仍是旧版，请执行 :Lazy sync，或删除 ~/.local/share/nvim/lazy/nvim-treesitter 后重进 nvim",
+                    vim.log.levels.WARN
+                )
+            end
+
+            vim.api.nvim_create_autocmd("FileType", {
+                group = vim.api.nvim_create_augroup("user-treesitter-start", { clear = true }),
+                pattern = {
+                    "c",
+                    "cpp",
+                    "lua",
+                    "python",
+                    "rust",
+                    "sh",
+                    "bash",
+                    "vim",
+                    "markdown",
+                },
+                callback = function(args)
+                    pcall(vim.treesitter.start, args.buf)
+                end,
             })
         end,
     },
@@ -165,7 +215,7 @@ require("lazy").setup({
                     ['<C-Space>'] = cmp.mapping.complete {}, -- Ctrl+空格 强制触发补全
                 },
                 sources = {
-                    { name = 'nvim-lsp' },
+                    { name = 'nvim_lsp' },
                     { name = 'luasnip' },
                     { name = 'path' },
                     { name = 'buffer' },
