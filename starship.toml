@@ -1,3 +1,6 @@
+scan_timeout = 100
+follow_symlinks = false
+
 "$schema" = 'https://starship.rs/config-schema.json'
 format = """
 [](color_orange)\

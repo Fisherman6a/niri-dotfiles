@@ -61,6 +61,13 @@ window-rule{
 	open-floating true
 	default-floating-position x=0 y=18 relative-to="top"
 }
+// 窗口最大化模式打开
+window-rule {
+    match app-id="jetbrains-studio"
+    match app-id="steam" title="^Steam"
+    match app-id="obsidian"
+    default-column-width { proportion 1.0; }
+}
 // 以浮动模式打开的软件
 window-rule {
     // This app-id regular expression will work for both:

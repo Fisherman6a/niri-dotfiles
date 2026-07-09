@@ -29,7 +29,7 @@
 .notification {
 	/*color: @text-color;*/
     background: @noti-bg;
-    padding: 3px 10px 3px 6px;
+    padding: 6px 10px 3px 6px;
     border-radius: 10px;
     border: 2px solid @noti-border-color;
 }
@@ -57,18 +57,37 @@
     border: none
 }
 
-
 .notification-action {
-    border: 1px solid @noti-border-color;
+    border: 2px solid @noti-border-color;
     border-top: none;
     border-radius: 10px;
+    background: @noti-bg;
+    color: @text-color;
+    box-shadow: none;
+    margin-top: 5px;
+    margin-bottom: 5px;
 }
 
+.notification-action:first-child {
+    border-bottom-left-radius: 10px;
+    background: @noti-bg;
+}
+
+.notification-action:last-child {
+    border-bottom-right-radius: 10px;
+    background: @noti-bg-alt;
+}
 
 .notification-default-action:hover,
 .notification-action:hover {
     color: @text-color;
-    background: @noti-bg
+    background: @noti-bg-hover;
+    box-shadow: none;
+}
+
+.notification-action label {
+    color: @text-color;
+    text-shadow: none;
 }
 
 
@@ -80,16 +99,6 @@
 .notification-default-action:not(:only-child) {
     border-bottom-left-radius: 7px;
     border-bottom-right-radius: 7px
-}
-
-.notification-action:first-child {
-    border-bottom-left-radius: 10px;
-    background: @noti-bg
-}
-
-.notification-action:last-child {
-    border-bottom-right-radius: 10px;
-    background: @noti-bg-alt
 }
 
 .inline-reply {
